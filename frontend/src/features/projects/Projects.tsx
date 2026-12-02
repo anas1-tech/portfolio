@@ -5,7 +5,7 @@ import Section from "@/components/ui/Section";
 import { useAuth } from "@/context/AuthContext";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { useLocalized } from "@/hooks/useLocalized";
-import { collectTechs, filterByTech } from "@/lib/projects";
+import { collectTechs, filterByTech, projectImage } from "@/lib/projects";
 
 // The design's four artwork gradients; a project without a picture gets one by position.
 const ART = [
@@ -64,17 +64,18 @@ export default function Projects() {
 
       <div className="grid gap-[18px] md:grid-cols-2 max-md:gap-3.5">
         {visible.map((p, i) => {
+          const image = projectImage(p);
           const art = (
             <>
               {p.techs[0] && <span className="mono absolute start-3 top-3 border border-white/10 bg-[#111815bd] px-2 py-1.5 text-[#c6cec8]">{p.techs[0]}</span>}
-              {p.image ? (
-                <img src={p.image} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+              {image ? (
+                <img src={image} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
               ) : (
                 <Placeholder initial={pick(p, "title").charAt(0)} />
               )}
             </>
           );
-          const artClass = `relative grid h-[230px] place-items-center overflow-hidden bg-[#222a25] max-md:h-[210px] ${p.image ? "" : ART[i % ART.length]}`;
+          const artClass = `relative grid h-[230px] place-items-center overflow-hidden bg-[#222a25] max-md:h-[210px] ${image ? "" : ART[i % ART.length]}`;
           return (
             <article key={p.id} className="group border border-line bg-bg2 p-[9px] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[#698776]" data-reveal style={{ "--i": i % 2 } as CSSProperties}>
               {p.url ? (

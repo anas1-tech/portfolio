@@ -10,3 +10,6 @@ staticfiles
 .pytest_cache
 coverage
 .taste-skill
+
+# Original certificates: they print the national ID, so never commit or deploy them
+/certificates/

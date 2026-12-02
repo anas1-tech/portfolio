@@ -1,6 +1,21 @@
-# Portfolio: Django + React
+# Anas Al-Barnawi · Portfolio
 
-A bilingual (Arabic RTL / English LTR) personal portfolio with an on-page admin.
+My personal site: who I am, my experience, education, skills, courses and projects, in Arabic and English.
+Every section is edited from the page itself after signing in, so updating it never needs a code change.
+
+**Live:** [anas-albarnawi-portfolio.onrender.com](https://anas-albarnawi-portfolio.onrender.com) · mirror on [GitHub Pages](https://anas1-tech.github.io/portfolio/)
+
+![The portfolio's home page in English](docs/screenshot.png)
+
+## What's inside
+
+- **Bilingual:** Arabic (right to left) by default, English with one click or `?lang=en`. Both are indexed by search engines.
+- **On-page admin:** add, edit and delete experience, skills, courses and projects, upload project images, and edit the site settings.
+- **Contact form** with spam protection. Messages land in the Django admin.
+- **Always up:** the page shows built-in content instantly and swaps in the live data when the API answers, so a sleeping server never shows a blank page.
+- **Design:** dark green surfaces, a mint accent and monospace labels, with a light theme too. Fonts are self-hosted, and the page follows reduced-motion settings.
+
+## Built with
 
 | | |
 |---|---|
@@ -49,6 +64,12 @@ cd frontend && npm install && npm run dev      # http://localhost:5173, proxies 
 cd backend  && pytest --cov=portfolio
 cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 ```
+
+## Editing the content
+
+Sign in from the footer of the live site and use the controls on each section. To change the content a
+fresh install starts with, edit `backend/seed/content.json` and copy it to `frontend/src/content/fallback.json`
+(a test checks that the two match).
 
 ## Bring over data from the old PHP site
 

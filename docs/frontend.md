@@ -54,9 +54,9 @@ Tests sit next to the code they cover (`Foo.tsx` / `Foo.test.tsx`).
 
 ## Styling
 
-- Design tokens are CSS variables in `styles/index.css`, switched by `<html data-theme="dark|light">`. They are exposed to Tailwind through `@theme inline`, so you write `bg-bg2`, `text-muted`, `text-accent`, `bg-sand`.
-- The look: one ground, one ink, one green accent, and a sand field sampled from the portrait's backdrop (hero photo, courses, contact). Flat colour only: no gradients, glass, shadows at rest, thin rules or small labels above headings. Square-cornered buttons.
-- One typeface for both languages, IBM Plex Sans Arabic, self-hosted through `@fontsource` (400/500/700).
+- Design tokens are CSS variables in `styles/index.css`, switched by `<html data-theme="dark|light">`. They are exposed to Tailwind through `@theme inline`, so you write `bg-bg2`, `border-line`, `text-muted`, `text-accent`.
+- The look ("Signal"): near-black green surfaces, hairline borders, one mint accent, monospace labels, 4–6px corners. Dark is the default; light is the same system on pale green paper. Section eyebrows ("01 / ...") are numbered by a CSS counter, so a hidden section (no projects) renumbers the rest. Shared pieces are `@utility` classes in `styles/index.css`: `eyebrow`, `mono`, `btn`, `btn-primary`, `btn-ghost`, `tag`, `panel`.
+- Fonts are self-hosted through `@fontsource` (the CSP allows no font CDNs): DM Sans (text), Space Grotesk (headings), DM Mono (labels), and IBM Plex Sans Arabic as the per-glyph fallback that renders all Arabic text. Arabic never gets letter-spacing or capitals, which break the joins.
 - Reusable blocks are `@utility` classes: `container-x`, `h-section`, `btn`, `btn-primary`, `link-grow`, `hero-in`.
 - Motion: give section parts `data-reveal` (and `style={{ "--i": n }}` to stagger); `useReveal` fades them up once as they enter. Reduced motion shows everything at once.
 - Use **logical** utilities for RTL/LTR safety: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, not `ml`/`mr`/`left`/`right`.
