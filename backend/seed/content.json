@@ -99,7 +99,10 @@
     { "id": 10, "name_ar": "PHP", "name_en": "PHP" },
     { "id": 11, "name_ar": "SQL", "name_en": "SQL" },
     { "id": 12, "name_ar": "HTML و CSS", "name_en": "HTML & CSS" },
-    { "id": 13, "name_ar": "Git و GitHub", "name_en": "Git & GitHub" }
+    { "id": 13, "name_ar": "Git و GitHub", "name_en": "Git & GitHub" },
+    { "id": 14, "name_ar": "الدعم الفني (Windows و macOS)", "name_en": "IT support (Windows & macOS)" },
+    { "id": 15, "name_ar": "الشبكات والواي فاي", "name_en": "Networking & Wi-Fi" },
+    { "id": 16, "name_ar": "نظام Opera لإدارة الفنادق", "name_en": "Opera PMS" }
   ],
   "courses": [
     { "id": 1, "name_ar": "محترف معتمد من أدوبي: التصميم المرئي باستخدام Photoshop (Adobe)", "name_en": "Adobe Certified Professional: Visual Design Using Photoshop (Adobe)", "date_ar": "يوليو 2026", "date_en": "Jul 2026" },

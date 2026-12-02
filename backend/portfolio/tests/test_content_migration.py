@@ -157,8 +157,11 @@ def test_0006_adds_the_training_once_at_the_top(live_as_deployed):
     m6.forwards(apps, None)
     assert Experience.objects.first().title_en == m6.IT_TRAINING["title_en"]
     assert Experience.objects.filter(title_en=m6.IT_TRAINING["title_en"]).count() == 1
+    names = list(Skill.objects.values_list("name_en", flat=True))
+    assert names[-len(m6.SKILLS) :] == [r["name_en"] for r in m6.SKILLS]  # once, at the end
 
 
 def test_0006_leaves_a_fresh_database_to_the_seed():
     m6.forwards(apps, None)
     assert not Experience.objects.exists()
+    assert not Skill.objects.exists()
