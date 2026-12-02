@@ -109,6 +109,8 @@
       "twitter": "X (Twitter) URL",
       "linkedin": "LinkedIn URL",
       "github": "GitHub URL",
+      "instagram": "Instagram URL",
+      "snapchat": "Snapchat URL",
       "type": "Section",
       "type_exp": "Work experience",
       "type_edu": "Education",

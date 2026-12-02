@@ -15,6 +15,8 @@ export default function SocialLinks({ settings, className = "" }: SocialLinksPro
     [settings.linkedin, "LinkedIn"],
     [settings.github, "GitHub"],
     [settings.twitter, "X"],
+    [settings.instagram, "Instagram"],
+    [settings.snapchat, "Snapchat"],
   ];
 
   return (

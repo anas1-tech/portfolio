@@ -165,3 +165,26 @@ def test_0006_leaves_a_fresh_database_to_the_seed():
     m6.forwards(apps, None)
     assert not Experience.objects.exists()
     assert not Skill.objects.exists()
+
+
+# --- 0007: profile links -------------------------------------------------------------------------------
+
+m7 = importlib.import_module("portfolio.migrations.0007_social_links")
+
+
+def test_0007_fills_empty_links_and_keeps_admin_ones():
+    SiteSettings.objects.update_or_create(pk=1, defaults={"hero_title_en": "Anas", "twitter": "https://x.com/mine"})
+    m7.fill_links(apps, None)
+    settings = SiteSettings.objects.get(pk=1)
+    assert settings.twitter == "https://x.com/mine"
+    assert settings.linkedin == m7.LINKS["linkedin"]
+    assert settings.instagram == m7.LINKS["instagram"]
+    assert settings.snapchat == m7.LINKS["snapchat"]
+
+
+def test_0007_links_match_the_seed():
+    import json
+    from pathlib import Path
+
+    seed = json.loads((Path(__file__).resolve().parents[2] / "seed" / "content.json").read_text(encoding="utf-8"))
+    assert {k: seed["settings"][k] for k in m7.LINKS} == m7.LINKS

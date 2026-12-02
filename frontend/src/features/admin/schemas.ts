@@ -44,6 +44,8 @@ export const schemas: Record<EntityKind, EntitySchema> = {
       { name: "twitter", labelKey: "twitter", type: "url", ltr: true },
       { name: "linkedin", labelKey: "linkedin", type: "url", ltr: true },
       { name: "github", labelKey: "github", type: "url", ltr: true },
+      { name: "instagram", labelKey: "instagram", type: "url", ltr: true },
+      { name: "snapchat", labelKey: "snapchat", type: "url", ltr: true },
     ],
   },
   experience: {

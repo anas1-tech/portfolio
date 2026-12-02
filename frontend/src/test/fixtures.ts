@@ -5,7 +5,7 @@ export const settingsFixture: SiteSettings = {
   hero_subtitle_ar: "طالب", hero_subtitle_en: "Student",
   about_text_ar: "", about_text_en: "",
   address_ar: "", address_en: "",
-  email: "", whatsapp: "", twitter: "", linkedin: "", github: "",
+  email: "", whatsapp: "", twitter: "", linkedin: "", github: "", instagram: "", snapchat: "",
 };
 
 export const makeProject = (overrides: Partial<Project> & Pick<Project, "id">): Project => ({

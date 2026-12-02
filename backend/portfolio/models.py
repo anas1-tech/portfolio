@@ -17,6 +17,8 @@ class SiteSettings(models.Model):
     twitter = models.URLField(blank=True)
     linkedin = models.URLField(blank=True)
     github = models.URLField(blank=True)
+    instagram = models.URLField(blank=True)
+    snapchat = models.URLField(blank=True)
 
     class Meta:
         verbose_name_plural = "Site settings"

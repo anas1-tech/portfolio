@@ -14,6 +14,8 @@ export interface SiteSettings {
   twitter: string;
   linkedin: string;
   github: string;
+  instagram: string;
+  snapchat: string;
 }
 
 export interface Experience {

@@ -23,7 +23,7 @@ export const PortfolioContext = createContext<PortfolioValue | null>(null);
 const EMPTY_SETTINGS: SiteSettings = {
   hero_title_ar: "", hero_title_en: "", hero_subtitle_ar: "", hero_subtitle_en: "",
   about_text_ar: "", about_text_en: "", address_ar: "", address_en: "",
-  email: "", whatsapp: "", twitter: "", linkedin: "", github: "",
+  email: "", whatsapp: "", twitter: "", linkedin: "", github: "", instagram: "", snapchat: "",
 };
 
 export const EMPTY_PORTFOLIO: Portfolio = { settings: EMPTY_SETTINGS, experiences: [], skills: [], courses: [], projects: [] };
