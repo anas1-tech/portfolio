@@ -25,9 +25,10 @@ export default function AntdScope({ children }: { children: ReactNode }) {
         theme={{
           algorithm: dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
           token: {
-            colorPrimary: dark ? "#8fa8f0" : "#2148b8",
-            colorBgBase: dark ? "#12110f" : "#ffffff",
+            colorPrimary: dark ? "#a9d7b7" : "#2c6945",
+            colorBgBase: dark ? "#171e1a" : "#ffffff",
             borderRadius: 4,
+            colorTextLightSolid: dark ? "#152119" : "#ffffff",
             fontFamily: "inherit",
           },
         }}

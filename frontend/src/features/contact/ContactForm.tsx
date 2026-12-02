@@ -50,13 +50,13 @@ export default function ContactForm() {
     if (f in errors) setErrors((old) => ({ ...old, [f]: undefined }));
   };
 
-  const input = "w-full rounded-2xl border-2 border-transparent bg-bg2 px-5 py-3 text-fg outline-none transition-colors focus:border-accent aria-[invalid=true]:border-danger";
+  const input = "w-full rounded-[4px] border border-line bg-bg px-4 py-3 text-fg outline-none transition-colors focus:border-accent aria-[invalid=true]:border-danger";
 
   const field = (f: Field, label: string, control: (props: object) => ReactNode) => {
     const err = errors[f];
     return (
       <div className="grid gap-2">
-        <label htmlFor={`${id}-${f}`} className="font-bold">
+        <label htmlFor={`${id}-${f}`} className="mono text-muted">
           {label}
         </label>
         {control({
@@ -69,7 +69,7 @@ export default function ContactForm() {
           "aria-describedby": err ? `${id}-${f}-err` : undefined,
         })}
         {err && (
-          <p id={`${id}-${f}-err`} className="text-sm font-medium text-danger">
+          <p id={`${id}-${f}-err`} className="mono text-danger">
             {err}
           </p>
         )}
@@ -78,7 +78,7 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-6 rounded-block bg-bg p-6 text-fg md:p-10" aria-label={t("nav.contact")}>
+    <form onSubmit={onSubmit} noValidate className="panel relative grid gap-5 p-5 text-fg md:p-8" aria-label={t("nav.contact")}>
       {field("name", t("contact.name"), (p) => <input {...p} maxLength={100} autoComplete="name" />)}
       {field("email", t("contact.emailField"), (p) => <input {...p} type="email" dir="ltr" autoComplete="email" />)}
       {field("message", t("contact.message"), (p) => <textarea {...p} rows={5} maxLength={3000} />)}
@@ -88,13 +88,13 @@ export default function ContactForm() {
         <input name="website" tabIndex={-1} autoComplete="off" value={values.website ?? ""} onChange={set("website")} />
       </div>
 
-      <button type="submit" disabled={sending} className="btn btn-primary w-full text-lg disabled:opacity-70">
+      <button type="submit" disabled={sending} className="btn btn-primary w-full disabled:opacity-70">
         {sending ? t("contact.sending") : t("contact.send")}
       </button>
 
       <div aria-live="polite">
-        {status === "sent" && <p className="font-bold text-ok">{t("contact.sent")}</p>}
-        {status === "error" && <p className="font-bold text-danger">{t("contact.failed")}</p>}
+        {status === "sent" && <p className="mono text-ok">{t("contact.sent")}</p>}
+        {status === "error" && <p className="mono text-danger">{t("contact.failed")}</p>}
       </div>
     </form>
   );

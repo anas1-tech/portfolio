@@ -3,7 +3,15 @@
 @layer theme, base, antd, components, utilities;
 @import "tailwindcss";
 
-/* One self-hosted family for both languages: IBM Plex Sans Arabic ships Latin glyphs too. */
+/* Self-hosted fonts (the CSP allows no third-party origins). DM Sans / DM Mono / Space Grotesk carry the
+   Latin text; IBM Plex Sans Arabic is the per-glyph fallback, so Arabic text picks it up automatically. */
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
 @import "@fontsource/ibm-plex-sans-arabic/500.css";
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
@@ -13,135 +21,164 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------- Design tokens (switched by <html data-theme>) ----------
-   Two printing inks on a neutral paper: cobalt is the main plate (actions, links, the contact block),
-   terracotta the accent plate (dates, the courses panel). Terracotta is used at a denser value
-   (#a84b28) wherever it carries text, since the base ink is too light for AA on paper.
-   The sand field is only the portrait's own backdrop, kept so the photo sits in it seamlessly. */
+   "Signal": near-black green surfaces with hairline borders and a single mint accent. Dark is the
+   design as drawn; light is the same system on pale green paper, with the mint deepened so text stays AA. */
 :root,
-[data-theme="light"] {
-  --bg: #fafaf7;
-  --bg-2: #e9e9e5;
-  --text: #2a2d33;
-  --muted: #5b5f66;
-  --accent: #2148b8;
-  --accent-hover: #1a3a96;
-  --on-accent: #fafaf7;
-  --accent-2: #a84b28;
-  --danger: #b4232f;
-  --ok: #2148b8;
-  --field-line: rgba(42, 45, 51, 0.35);
-}
-
 [data-theme="dark"] {
-  --bg: #14161c;
-  --bg-2: #1e2129;
-  --text: #e6e6e1;
-  --muted: #a3a7ae;
-  --accent: #8fa8f0;
-  --accent-hover: #aabdf4;
-  --on-accent: #0d1222;
-  --accent-2: #e8916c;
-  --danger: #ff8a8f;
-  --ok: #8fa8f0;
+  --bg: #101512;
+  --bg-2: #171e1a; /* surface */
+  --bg-3: #1d2621; /* raised surface */
+  --line: #2d3932;
+  --text: #e7ede8;
+  --muted: #a0aaa2;
+  --soft: #7f8d84;
+  --accent: #a9d7b7;
+  --accent-hover: #c5e8cf;
+  --on-accent: #152119;
+  --accent-2: #8bb79b;
+  --danger: #e0958d;
+  --ok: #a9d7b7;
 }
 
-/* Solid ink blocks: the same in both themes, like a printed plate. */
+[data-theme="light"] {
+  --bg: #f4f7f3;
+  --bg-2: #e9efe9;
+  --bg-3: #dfe8e0;
+  --line: #c3d0c6;
+  --text: #18201b;
+  --muted: #4b5850;
+  --soft: #5b695f;
+  --accent: #2c6945;
+  --accent-hover: #22553a;
+  --on-accent: #f4f7f3;
+  --accent-2: #3f7455;
+  --danger: #b4232f;
+  --ok: #2c6945;
+}
+
 :root {
-  --plate: #2148b8;
-  --on-plate: #fafaf7;
-  --plate-2: #a84b28;
-  --on-plate-2: #fafaf7;
-  --sand: #9e8a71;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Expose the tokens as Tailwind colors: bg-bg, text-fg, bg-plate, text-accent ... */
+/* Expose the tokens as Tailwind colors: bg-bg, text-fg, border-line, text-accent ... */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg2: var(--bg-2);
+  --color-bg3: var(--bg-3);
+  --color-line: var(--line);
   --color-fg: var(--text);
   --color-muted: var(--muted);
+  --color-soft: var(--soft);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
   --color-accent2: var(--accent-2);
   --color-danger: var(--danger);
   --color-ok: var(--ok);
-  --color-plate: var(--plate);
-  --color-on-plate: var(--on-plate);
-  --color-plate2: var(--plate-2);
-  --color-on-plate2: var(--on-plate-2);
-  --color-sand: var(--sand);
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "DM Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  /* No hard corners anywhere: blocks use one soft radius (rounded-block), controls are pills. */
-  --radius-block: clamp(1.5rem, 3vw, 2.5rem);
+  /* Small, crisp corners: blocks 6px, controls 4px (the design's own values). */
+  --radius-block: 6px;
 }
 
 @layer base {
   html {
     /* Smooth scrolling comes from Lenis; native smooth scroll would fight it. */
     scroll-padding-top: 96px;
-    color-scheme: light;
-  }
-  html[data-theme="dark"] {
     color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
   }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    /* Numbers the section eyebrows in reading order, so hiding a section (no projects) renumbers the rest. */
+    counter-reset: section;
   }
   h1, h2, h3 {
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.06em;
     text-wrap: balance;
-  }
-  /* Arabic letterforms need taller lines and no negative tracking (it breaks the joins). */
-  html[lang="ar"] :is(h1, h2, h3) {
-    line-height: 1.25;
-    letter-spacing: 0;
   }
   ::selection {
     background: var(--accent);
     color: var(--on-accent);
   }
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 }
 
 /* ---------- Reusable building blocks ---------- */
 @utility container-x {
-  width: min(1320px, 100% - 2 * clamp(1rem, 4vw, 2rem));
+  width: min(1160px, 100% - 56px);
   margin-inline: auto;
+  @media (max-width: 760px) {
+    width: calc(100% - 36px);
+  }
 }
 
-/* Section headings: one size for every section, so the page has few sizes doing the work. */
+/* Section headings: one size for every section. */
 @utility h-section {
-  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 4vw, 2.875rem);
+  font-weight: 500;
 }
 
-/* Pill buttons, one fill. */
+/* The small monospace label above a heading, numbered by CSS ("01 / ..."). */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  &::before {
+    counter-increment: section;
+    /* The marks keep "01 /" in left-to-right order (and its gap) even inside Arabic's right-to-left line. */
+    content: "\200E" counter(section, decimal-leading-zero) " /\200E\a0";
+  }
+}
+
+/* Any monospace caption. */
+@utility mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+/* Buttons: small-radius, monospace, one solid fill and one outlined. */
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.75rem;
-  border-radius: 9999px;
-  font-weight: 700;
-  transition: background-color 0.2s, transform 0.2s var(--ease-out-expo);
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  &:hover {
+    transform: translateY(-2px);
+  }
   &:active {
-    transform: translateY(1px) scale(0.98);
+    transform: translateY(0) scale(0.98);
   }
 }
 
@@ -153,20 +190,63 @@
   }
 }
 
+@utility btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--text);
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* Hairline-bordered chip, for skills, technologies and filters. */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+/* Surface panel with a hairline border. */
+@utility panel {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  border-radius: 4px;
+}
+
 /* Underline that grows in on hover, for text links. */
 @utility link-grow {
   background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 2px;
+  background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
   transition: background-size 0.3s var(--ease-out-expo);
   &:hover,
   &:focus-visible {
-    background-size: 100% 2px;
+    background-size: 100% 1px;
   }
 }
 html[dir="rtl"] .link-grow {
   background-position: 100% 100%;
+}
+
+/* Arabic letterforms need taller lines and no negative tracking (it breaks the joins). Unlayered on purpose,
+   so it also beats Tailwind's leading-/tracking- utilities on these elements. */
+html[lang="ar"] :is(h1, h2, h3, h4, .brand) {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Monospace has no tracking or capitals in Arabic: letter-spacing would break the joins. */
+html[lang="ar"] :is(.eyebrow, .mono, .btn, .tag, .caps) {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 @utility sr-only-x {
@@ -176,6 +256,14 @@ html[dir="rtl"] .link-grow {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Trailing arrow on external links (decorative, so it is not read out). */
+.arrow-out::after {
+  content: " ↗" / "";
+}
+html[dir="rtl"] .arrow-out::after {
+  content: " ↖" / "";
 }
 
 /* ---------- Motion ---------- */
@@ -189,6 +277,10 @@ html[dir="rtl"] .link-grow {
 @keyframes heroIn {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 /* The portrait settles slowly into place. */

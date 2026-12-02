@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import Section from "@/components/ui/Section";
+import AccentTail from "@/components/ui/AccentTail";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { useLocalized } from "@/hooks/useLocalized";
 
@@ -25,23 +25,29 @@ export default function About() {
   ].filter(Boolean) as { label: string; value: ReactNode; note?: string }[];
 
   return (
-    <Section id="about" title={t("about.title")}>
-      <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-        <p className="max-w-[38ch] text-[clamp(1.375rem,2.3vw,2rem)] leading-normal" data-reveal style={{ "--i": 1 } as CSSProperties}>
-          {pick(data.settings, "about_text")}
-        </p>
+    <section id="about" aria-labelledby="about-title" className="container-x grid gap-6 py-16 md:grid-cols-[0.8fr_1.2fr] md:gap-[8vw] md:py-20">
+      <div data-reveal>
+        <div className="eyebrow">{t("about.eyebrow")}</div>
+        <h2 id="about-title" className="mt-2.5 text-[clamp(2.25rem,5vw,3.4rem)] leading-[0.95]">
+          <AccentTail text={t("about.title")} />
+        </h2>
+      </div>
+      <div className="max-w-[600px]" data-reveal style={{ "--i": 1 } as CSSProperties}>
+        <p className="mb-6 text-[0.9375rem] leading-[1.9] text-muted">{pick(data.settings, "about_text")}</p>
         {facts.length > 0 && (
-          <dl className="grid content-start gap-8 rounded-block bg-bg2/80 p-8 md:p-10" data-reveal style={{ "--i": 2 } as CSSProperties}>
+          <dl className="grid border-t border-line">
             {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-muted">{f.label}</dt>
-                <dd className="mt-1 text-xl font-bold">{f.value}</dd>
-                {f.note && <dd className="text-muted">{f.note}</dd>}
+              <div key={f.label} className="grid gap-x-6 gap-y-1 border-b border-line py-4 sm:grid-cols-[7rem_1fr]">
+                <dt className="mono text-soft">{f.label}</dt>
+                <dd>
+                  <span className="font-medium">{f.value}</span>
+                  {f.note && <span className="block text-sm text-muted">{f.note}</span>}
+                </dd>
               </div>
             ))}
           </dl>
         )}
       </div>
-    </Section>
+    </section>
   );
 }

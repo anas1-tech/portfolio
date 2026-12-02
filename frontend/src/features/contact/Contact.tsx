@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import SocialLinks from "@/components/ui/SocialLinks";
+import AccentTail from "@/components/ui/AccentTail";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { useLocalized } from "@/hooks/useLocalized";
 import { useMakkahTime } from "@/hooks/useMakkahTime";
 import ContactForm from "./ContactForm";
 
-/** A solid cobalt plate closes the page. */
+/** The closing block: a big invitation, the direct email, and the message form. */
 export default function Contact() {
   const { t } = useTranslation();
   const { lang } = useLocalized();
@@ -14,23 +14,32 @@ export default function Contact() {
   const time = useMakkahTime(lang);
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-3 rounded-block bg-plate py-24 text-on-plate md:mx-6 md:py-40">
-      <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
-        <div className="flex flex-col gap-8">
-          <h2 id="contact-title" className="h-section" data-reveal>
-            {t("contact.title")}
-          </h2>
-          <p className="max-w-[30ch] text-[clamp(1.25rem,2vw,1.625rem)] leading-snug" data-reveal style={{ "--i": 1 } as CSSProperties}>
+    <section id="contact" aria-labelledby="contact-title" className="container-x mt-8 border-t border-line pt-[70px] pb-16 max-md:pt-14">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-[6vw]">
+        <div className="flex flex-col gap-6">
+          <div data-reveal>
+            <div className="eyebrow">{t("contact.eyebrow")}</div>
+            <h2 id="contact-title" className="mt-3 text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.9]">
+              <AccentTail text={t("contact.title")} />
+            </h2>
+          </div>
+          <p className="max-w-[34ch] text-[0.9375rem] leading-[1.8] text-muted" data-reveal style={{ "--i": 1 } as CSSProperties}>
             {t("contact.text")}
           </p>
-          <p className="text-lg font-medium" aria-live="off" data-reveal style={{ "--i": 2 } as CSSProperties}>
+          <p className="mono text-soft" aria-live="off" data-reveal style={{ "--i": 2 } as CSSProperties}>
             {t("contact.localTime", { time })}
           </p>
-          {/* Links here sit on cobalt, so their focus ring switches to the paper colour. */}
-          <div className="mt-auto [--accent:var(--on-plate)]" data-reveal style={{ "--i": 3 } as CSSProperties}>
-            <h3 className="mb-3 text-lg font-bold">{t("contact.direct")}</h3>
-            <SocialLinks settings={settings} />
-          </div>
+          {settings.email && (
+            <a
+              href={`mailto:${settings.email}`}
+              dir="ltr"
+              className="mono arrow-out w-fit max-w-full self-start border-b border-accent pb-2.5 break-all text-fg transition-colors hover:text-accent"
+              data-reveal
+              style={{ "--i": 3 } as CSSProperties}
+            >
+              {settings.email}
+            </a>
+          )}
         </div>
         <div data-reveal style={{ "--i": 2 } as CSSProperties}>
           <ContactForm />

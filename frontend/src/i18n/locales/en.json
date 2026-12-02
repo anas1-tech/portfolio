@@ -13,21 +13,27 @@
   "hero": {
     "cv": "Download CV",
     "contact": "Get in touch",
-    "photoAlt": "Portrait of {{name}}"
+    "photoAlt": "Portrait of {{name}}",
+    "available": "Open to internships & job opportunities",
+    "scroll": "Scroll to explore ↓",
+    "profile": "Profile"
   },
   "about": {
     "title": "About me",
     "studying": "Studying",
     "based": "Based in",
-    "reach": "Email"
+    "reach": "Email",
+    "eyebrow": "A little about me"
   },
   "resume": {
     "title": "Experience & Education",
     "experience": "Experience",
-    "education": "Education"
+    "education": "Education",
+    "eyebrow": "Where I've been"
   },
   "skills": {
-    "title": "Skills and courses"
+    "title": "Skills and courses",
+    "eyebrow": "Tools & learning"
   },
   "courses": {
     "title": "Courses"
@@ -38,7 +44,8 @@
     "empty": "No projects yet.",
     "live": "Live",
     "code": "Code",
-    "filter": "Filter projects by technology"
+    "filter": "Filter projects by technology",
+    "eyebrow": "Selected work"
   },
   "contact": {
     "title": "Let's work together",
@@ -54,7 +61,8 @@
     "invalidEmail": "Enter a valid email address",
     "localTime": "It's {{time}} in Makkah right now.",
     "direct": "Or reach me directly",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "eyebrow": "Let's build something"
   },
   "auth": {
     "login": "Sign in",

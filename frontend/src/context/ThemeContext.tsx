@@ -9,7 +9,7 @@ interface ThemeValue {
 
 const ThemeContext = createContext<ThemeValue | null>(null);
 
-/** The visitor's saved choice, else their system setting. public/boot.js applies the same rule before first paint. */
+/** The visitor's saved choice, else dark (the design as drawn). public/boot.js applies the same rule before first paint. */
 const readSaved = (): Theme => {
   try {
     const saved = localStorage.getItem("theme");
@@ -17,7 +17,7 @@ const readSaved = (): Theme => {
   } catch {
     /* ignore */
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "dark";
 };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

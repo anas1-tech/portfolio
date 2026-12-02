@@ -6,6 +6,7 @@ import { usePortfolio } from "@/context/PortfolioContext";
 import About from "@/features/about/About";
 import Contact from "@/features/contact/Contact";
 import Hero from "@/features/hero/Hero";
+import MetaStrip from "@/features/hero/MetaStrip";
 import Projects from "@/features/projects/Projects";
 import Resume from "@/features/resume/Resume";
 import Skills from "@/features/skills/Skills";
@@ -14,8 +15,6 @@ import { useReveal } from "@/hooks/useReveal";
 
 // The admin UI (and Ant Design with it) is only downloaded when someone opens the login form or signs in.
 const AdminLayer = lazy(() => import("@/features/admin/AdminLayer"));
-// The animated background is decoration, so it loads after the content and never delays first paint.
-const PageBackground = lazy(() => import("@/components/ui/PageBackground"));
 
 export default function App() {
   const { isAdmin } = useAuth();
@@ -26,12 +25,10 @@ export default function App() {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <PageBackground />
-      </Suspense>
       <Navbar />
       <main>
         <Hero />
+        <MetaStrip />
         <About />
         <Resume />
         <Skills />
