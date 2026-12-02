@@ -16,7 +16,7 @@
   },
   "experiences": [
     {
-      "id": 1,
+      "id": 6,
       "type": "exp",
       "title_ar": "عضو فريق خدمة الحجاج، موسم حج 1447هـ",
       "title_en": "Pilgrim services team member, Hajj season 1447",
@@ -26,7 +26,7 @@
       "date_en": "Hajj season 2026"
     },
     {
-      "id": 2,
+      "id": 5,
       "type": "exp",
       "title_ar": "مشرف استقبال وتوديع الحجاج",
       "title_en": "Reception and Farewell Supervisor, Hajj season",
@@ -36,17 +36,17 @@
       "date_en": "Apr – Jul 2025"
     },
     {
-      "id": 3,
+      "id": 4,
       "type": "edu",
       "title_ar": "بكالوريوس علوم الحاسب والذكاء الاصطناعي",
       "title_en": "Bachelor of Computer Science and Artificial Intelligence",
       "place_ar": "جامعة أم القرى، كلية الحاسبات",
       "place_en": "Umm Al-Qura University, College of Computing",
-      "date_ar": "حالياً",
-      "date_en": "Now"
+      "date_ar": "متوقع 2027",
+      "date_en": "Expected 2027"
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "edu",
       "title_ar": "شهادة إتمام الثانوية العامة",
       "title_en": "General Secondary School Certificate",
@@ -56,7 +56,7 @@
       "date_en": "2021 – 2022"
     },
     {
-      "id": 5,
+      "id": 2,
       "type": "edu",
       "title_ar": "المرحلة المتوسطة",
       "title_en": "Intermediate school",
@@ -66,7 +66,7 @@
       "date_en": "2016 – 2019"
     },
     {
-      "id": 6,
+      "id": 1,
       "type": "edu",
       "title_ar": "المرحلة الابتدائية",
       "title_en": "Primary school",
