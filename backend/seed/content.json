@@ -47,5 +47,102 @@
     { "id": 2, "name_ar": "مهارات التحليل البياني بواسطة Excel", "name_en": "Excel chart analysis", "date_ar": "2025", "date_en": "2025" },
     { "id": 3, "name_ar": "أساسيات Power BI لتحليل البيانات", "name_en": "Power BI data analysis fundamentals", "date_ar": "2025", "date_en": "2025" }
   ],
-  "projects": []
+  "projects": [
+    {
+      "id": 1,
+      "title_ar": "مأنس: حاسبة التكاليف",
+      "title_en": "Manas: Cost Calculator",
+      "desc_ar": "موقع يحسب تكلفة كل كوب وربحه والسعر الآمن، مع منيو للزبائن وعروض ترويجية وتصدير Excel.",
+      "desc_en": "A cost and profit calculator for cafés: per-cup cost, safe pricing, promotions, Excel import/export and a public customer menu.",
+      "techs": [
+        "React",
+        "Vite",
+        "Supabase",
+        "JavaScript"
+      ],
+      "image": null,
+      "url": "",
+      "repo": "https://github.com/anas1-tech/manas"
+    },
+    {
+      "id": 2,
+      "title_ar": "صقور الحجاز الرياضية",
+      "title_en": "Hijaz Falcons Sports Platform",
+      "desc_ar": "منصة رياضية ثنائية اللغة (عربي/إنجليزي): واجهة برمجية Django مع لوحة إدارة كنظام محتوى، وواجهة React.",
+      "desc_en": "A bilingual (AR/EN) sports club platform: a Django REST API with the Django admin as CMS, and a React + TypeScript front end.",
+      "techs": [
+        "Django",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "image": null,
+      "url": "",
+      "repo": ""
+    },
+    {
+      "id": 3,
+      "title_ar": "البرناوي المالي",
+      "title_en": "Al-Barnawi Financial",
+      "desc_ar": "موقع مالي شخصي بالعربية والإنجليزية لتتبع الدخل والمصروفات والديون والأقساط والميزانيات، يعمل كتطبيق على الجوال مع إشعارات.",
+      "desc_en": "A bilingual personal-finance app tracking income, expenses, debts, installments and budgets, installable on phones with push notifications.",
+      "techs": [
+        "Django",
+        "React",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "image": null,
+      "url": "",
+      "repo": ""
+    },
+    {
+      "id": 4,
+      "title_ar": "رحال: اكتشف المملكة",
+      "title_en": "Rahal: Discover the Kingdom",
+      "desc_ar": "دليل سياحي رقمي لمعالم السعودية: خريطة تفاعلية، تصنيف للمعالم، اتجاه القبلة وأوقات الصلاة، وتقييمات الزوار.",
+      "desc_en": "A digital tourism guide to Saudi Arabia with an interactive map, categorised landmarks, Qibla and prayer times, and visitor reviews. Team project.",
+      "techs": [
+        "PHP",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": null,
+      "url": "",
+      "repo": "https://github.com/anas1-tech/Rahal_Project"
+    },
+    {
+      "id": 5,
+      "title_ar": "مشروع التخرج",
+      "title_en": "Graduate Project",
+      "desc_ar": "",
+      "desc_en": "",
+      "techs": [],
+      "image": null,
+      "url": "",
+      "repo": "https://github.com/K-Aljamal/Graduate-Project"
+    },
+    {
+      "id": 6,
+      "title_ar": "موقع البورتفوليو",
+      "title_en": "Personal Portfolio",
+      "desc_ar": "موقع شخصي ثنائي اللغة (عربي RTL / إنجليزي) مع لوحة تحرير داخل الصفحة.",
+      "desc_en": "This bilingual (Arabic RTL / English) portfolio with an on-page admin.",
+      "techs": [
+        "Django",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Docker"
+      ],
+      "image": null,
+      "url": "https://portfolio-anas1-tech.vercel.app",
+      "repo": "https://github.com/anas1-tech/portfolio"
+    }
+  ]
 }
