@@ -112,6 +112,38 @@
   ],
   "projects": [
     {
+      "id": 5,
+      "title_ar": "البرناوي المالي",
+      "title_en": "Al-Barnawi Financial",
+      "desc_ar": "موقع للمالية الشخصية بالعربية والإنجليزية: لكل مستخدم حساب خاص يتابع فيه الدخل والمصروفات والديون وأقساط السيارة والميزانيات والمدفوعات المتكررة، مع تقارير شهرية وتصدير Excel وإشعارات على الجوال.",
+      "desc_en": "A personal finance site in Arabic and English. Each user gets a private account to track income, expenses, debts, car installments, budgets and recurring payments, with monthly reports, Excel export and phone notifications.",
+      "techs": [
+        "React",
+        "Django",
+        "PostgreSQL",
+        "PWA"
+      ],
+      "image": null,
+      "url": "https://albarnawi-financial.onrender.com/login",
+      "repo": ""
+    },
+    {
+      "id": 4,
+      "title_ar": "صقور الحجاز",
+      "title_en": "Falcons of Hijaz",
+      "desc_ar": "منصة كاملة لأكاديمية ونادي كرة الصالات في مكة المكرمة: موقع عام بالعربية والإنجليزية، ولوحات تحكم للمشرف والمدرب واللاعب وولي الأمر تشمل التسجيل والحضور والتقييمات والفواتير والرسائل، مع الدفع عبر متجر سلة.",
+      "desc_en": "A full platform for a futsal academy and club in Makkah: a bilingual public site, plus dashboards for admins, coaches, players and parents covering registration, attendance, evaluations, invoices and messages, with payments through a Salla store.",
+      "techs": [
+        "React",
+        "TypeScript",
+        "Django",
+        "PostgreSQL"
+      ],
+      "image": null,
+      "url": "https://hijaz-falcons.com",
+      "repo": ""
+    },
+    {
       "id": 3,
       "title_ar": "مأنس: حاسبة التكاليف",
       "title_en": "Manas: cost calculator",
@@ -156,7 +188,7 @@
         "HTML & CSS"
       ],
       "image": null,
-      "url": "",
+      "url": "https://rahal-f4fj.onrender.com/index.php",
       "repo": "https://github.com/anas1-tech/Rahal_Project"
     }
   ]

@@ -8,6 +8,7 @@ from portfolio.models import Experience, Project, SiteSettings, Skill
 pytestmark = pytest.mark.django_db
 
 migration = importlib.import_module("portfolio.migrations.0003_portfolio_content")
+m5 = importlib.import_module("portfolio.migrations.0005_live_projects")
 OLD_EN = migration.HEADLINE["hero_subtitle_en"][0]
 
 
@@ -28,7 +29,7 @@ def test_leaves_a_fresh_database_to_the_seed():
 def test_fills_a_live_database_once(live):
     migration.forwards(apps, None)
     migration.forwards(apps, None)  # a second run adds nothing
-    assert Project.objects.count() == 3
+    assert Project.objects.count() == 3  # 0003 alone; 0005 adds two more
     assert Project.objects.first().repo == "https://github.com/anas1-tech/manas"  # newest first
     assert Skill.objects.count() == 1 + len(migration.SKILLS)
     settings = SiteSettings.objects.get(pk=1)
@@ -54,9 +55,12 @@ def test_matches_the_seed():
     from pathlib import Path
 
     seed = json.loads((Path(__file__).resolve().parents[2] / "seed" / "content.json").read_text(encoding="utf-8"))
-    assert {p["repo"] for p in seed["projects"]} == {p["repo"] for p in migration.PROJECTS}
-    for p in migration.PROJECTS:
-        assert p == {k: v for k, v in next(s for s in seed["projects"] if s["repo"] == p["repo"]).items() if k not in ("id", "image")}
+    # A live database that has run every content migration holds exactly the seed's projects, in its order.
+    SiteSettings.objects.update_or_create(pk=1, defaults={"hero_title_en": "Anas"})
+    migration.forwards(apps, None)
+    m5.forwards(apps, None)
+    fields = ["title_ar", "title_en", "desc_ar", "desc_en", "techs", "url", "repo"]
+    assert list(Project.objects.values(*fields)) == [{k: p[k] for k in fields} for p in seed["projects"]]
     seed_skills = {s["name_en"] for s in seed["skills"]}
     assert all(s["name_en"] in seed_skills for s in migration.SKILLS)
     assert seed["settings"]["github"] == migration.GITHUB
@@ -115,3 +119,28 @@ def test_a_fresh_install_lists_everything_in_the_order_visitors_first_see():
     call_command("import_legacy", str(path))
     for model, key, field in [(Experience, "experiences", "title_en"), (Course, "courses", "name_en"), (Skill, "skills", "name_en"), (Project, "projects", "title_en")]:
         assert list(model.objects.values_list(field, flat=True)) == [r[field] for r in seed[key]], key
+
+
+# --- 0005: Falcons of Hijaz, Al-Barnawi Financial and Rahal's live address --------------------------------------------------
+
+
+def test_0005_adds_the_live_projects_first_and_rahal_link_once(live):
+    migration.forwards(apps, None)
+    m5.forwards(apps, None)
+    m5.forwards(apps, None)
+    assert Project.objects.count() == 5
+    assert [p.title_en for p in Project.objects.all()[:2]] == ["Al-Barnawi Financial", "Falcons of Hijaz"]
+    assert not Project.objects.filter(title_en__in=["Al-Barnawi Financial", "Falcons of Hijaz"]).exclude(repo="").exists()  # code stays private
+    assert Project.objects.get(repo=m5.RAHAL_REPO).url == m5.RAHAL_URL
+
+
+def test_0005_keeps_a_rahal_link_set_in_the_admin(live):
+    migration.forwards(apps, None)
+    Project.objects.filter(repo=m5.RAHAL_REPO).update(url="https://example.com")
+    m5.forwards(apps, None)
+    assert Project.objects.get(repo=m5.RAHAL_REPO).url == "https://example.com"
+
+
+def test_0005_leaves_a_fresh_database_to_the_seed():
+    m5.forwards(apps, None)
+    assert not Project.objects.exists()

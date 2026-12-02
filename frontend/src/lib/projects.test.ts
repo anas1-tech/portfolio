@@ -38,6 +38,10 @@ describe("projectImage", () => {
     expect(projectImage({ ...base, image: null, repo: "https://github.com/anas1-tech/manas/" })).toMatch(/manas.*\.webp/);
   });
 
+  it("matches a project without a repository by its live address", () => {
+    expect(projectImage({ ...base, image: null, repo: "", url: "https://hijaz-falcons.com/" })).toMatch(/hijaz-falcons.*\.webp/);
+  });
+
   it("returns null when there is nothing to show", () => {
     expect(projectImage({ ...base, image: null, repo: "https://github.com/someone/else" })).toBeNull();
   });
