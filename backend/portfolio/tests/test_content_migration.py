@@ -144,3 +144,21 @@ def test_0005_keeps_a_rahal_link_set_in_the_admin(live):
 def test_0005_leaves_a_fresh_database_to_the_seed():
     m5.forwards(apps, None)
     assert not Project.objects.exists()
+
+
+# --- 0006: Holiday Inn IT training ---------------------------------------------------------------------
+
+m6 = importlib.import_module("portfolio.migrations.0006_it_training")
+
+
+def test_0006_adds_the_training_once_at_the_top(live_as_deployed):
+    m4.forwards(apps, None)
+    m6.forwards(apps, None)
+    m6.forwards(apps, None)
+    assert Experience.objects.first().title_en == m6.IT_TRAINING["title_en"]
+    assert Experience.objects.filter(title_en=m6.IT_TRAINING["title_en"]).count() == 1
+
+
+def test_0006_leaves_a_fresh_database_to_the_seed():
+    m6.forwards(apps, None)
+    assert not Experience.objects.exists()

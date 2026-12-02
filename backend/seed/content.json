@@ -16,6 +16,16 @@
   },
   "experiences": [
     {
+      "id": 7,
+      "type": "exp",
+      "title_ar": "متدرب تقنية المعلومات (تدريب تعاوني)",
+      "title_en": "IT Trainee (cooperative training)",
+      "place_ar": "هوليداي إن مكة، قسم تقنية المعلومات",
+      "place_en": "Holiday Inn Makkah, IT Department",
+      "date_ar": "يناير – أكتوبر 2026",
+      "date_en": "Jan – Oct 2026"
+    },
+    {
       "id": 6,
       "type": "exp",
       "title_ar": "عضو فريق خدمة الحجاج، موسم حج 1447هـ",
